@@ -332,6 +332,7 @@ ${body}
     </p>
   </footer>
   ${extraScripts}
+  <script src="../seasonal.js" defer></script>
 </body>
 </html>
 `;

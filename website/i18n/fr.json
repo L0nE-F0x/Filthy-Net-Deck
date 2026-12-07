@@ -140,5 +140,8 @@
   "aether.mockLayoutsVal": "dans l'app",
   "aether.mockOffline": "Intégrée à l'application",
   "aether.mockOfflineVal": "hors ligne",
-  "aether.openWeb": "Ouvrir Aetherfield dans le navigateur — ou l’ajouter à votre téléphone"
+  "aether.openWeb": "Ouvrir Aetherfield dans le navigateur — ou l’ajouter à votre téléphone",
+  "season.note": "<strong>Joyeuses fêtes !</strong> L'app de bureau propose un thème Hiver et le bilan de votre année sur Arena, pendant les fêtes seulement.",
+  "season.cta": "Obtenir l'app",
+  "season.close": "Fermer"
 }

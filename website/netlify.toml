@@ -60,6 +60,15 @@
     Access-Control-Allow-Headers = "Content-Type, Accept"
     Cache-Control = "public, max-age=60"
 
+# Festive calendar (app + site). Short cache so a moved date lands quickly.
+[[headers]]
+  for = "/seasonal.json"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Access-Control-Allow-Methods = "GET, HEAD, OPTIONS"
+    Access-Control-Allow-Headers = "Content-Type, Accept"
+    Cache-Control = "public, max-age=300"
+
 [[headers]]
   for = "/downloads/*"
   [headers.values]

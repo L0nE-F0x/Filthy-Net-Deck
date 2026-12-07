@@ -1,0 +1,12 @@
+{
+  "_comment": "Festive calendar read by the desktop app (services/seasonal.ts) and this site (seasonal.js). Civil dates, inclusive, viewer's local day. Edit dates here to move, extend or cancel a season with no app release. Only known themes work; windows of 45+ days are ignored. Keep public/seasonal.json identical and BUILTIN_SEASONAL in step.",
+  "seasons": [
+    {
+      "id": "winter-2026",
+      "theme": "winter",
+      "starts": "2026-12-14",
+      "ends": "2026-12-28",
+      "recap": { "year": 2026, "starts": "2026-12-20", "ends": "2026-12-28" }
+    }
+  ]
+}

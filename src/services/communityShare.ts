@@ -207,6 +207,23 @@ export function recapCaption(input: {
   return bits.join(" · ");
 }
 
+export function yearRecapCaption(input: {
+  year: number;
+  wins: number;
+  losses: number;
+  topDeckName?: string | null;
+  peakRank?: string | null;
+}): string {
+  const bits = [
+    `My ${input.year} on Arena: ${wrLabel(input.wins, input.losses)}`,
+    input.topDeckName ? `Most played: ${input.topDeckName}` : null,
+    input.peakRank ? `Peak ${input.peakRank}` : null,
+    `Tracked locally with Filthy Net Deck`,
+    DOWNLOAD_URL,
+  ].filter(Boolean);
+  return bits.join(" · ");
+}
+
 export function climbCaption(input: {
   seasonLabel: string;
   wins: number;

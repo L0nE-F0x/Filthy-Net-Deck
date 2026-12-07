@@ -6142,6 +6142,49 @@ html[data-theme="light"][data-skin="tezzeret"] {
   --color-poor: #dc2626;
 }
 
+/* Winter — seasonal (frost primary, cranberry + pine accents). Only exists
+   while seasonal.json has a winter season on; see services/seasonal.ts. */
+html[data-skin="winter"] {
+  --color-ink-950: #050a12;
+  --color-ink-900: #08111c;
+  --color-ink-850: #0d1826;
+  --color-ink-800: #132132;
+  --color-ink-700: #1d3046;
+  --color-ink-600: #2b4562;
+  --color-gold-500: #6fb6ee;
+  --color-gold-400: #a5d8ff;
+  --color-gold-300: #cfeaff;
+  --color-gold-200: #eef8ff;
+  --color-azure-500: #c03649;
+  --color-azure-400: #e0475b;
+  --color-azure-300: #f08a98;
+  --color-foam: #f4f9ff;
+  --color-muted: #8fa6bd;
+  --color-good: #5fd39a;
+  --color-fair: #f0c674;
+  --color-poor: #f87171;
+}
+html[data-theme="light"][data-skin="winter"] {
+  --color-ink-950: #eef4fa;
+  --color-ink-900: #e2ecf6;
+  --color-ink-850: #f7fafd;
+  --color-ink-800: #ffffff;
+  --color-ink-700: #c9d9ea;
+  --color-ink-600: #9db5cf;
+  --color-gold-500: #1f6fb2;
+  --color-gold-400: #2b82c9;
+  --color-gold-300: #174f80;
+  --color-gold-200: #0f3557;
+  --color-azure-500: #a51f33;
+  --color-azure-400: #c03649;
+  --color-azure-300: #8a1a2b;
+  --color-foam: #0a1522;
+  --color-muted: #48627d;
+  --color-good: #047857;
+  --color-fair: #b45309;
+  --color-poor: #dc2626;
+}
+
 /* Soft ambient glow follows active gold/azure */
 html[data-skin]:not([data-skin="classic"]) .app-shell {
   background:
@@ -8125,4 +8168,193 @@ html.overlay-macos .overlay-shell {
 /* Your own line, so the eye finds it without hunting. */
 .friend-table tr.friend-me td {
   background: color-mix(in srgb, var(--color-gold-500) 8%, transparent);
+}
+
+
+/* —— Seasonal: snow, holiday strip, year recap —— */
+.snowfall {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.snowfall i {
+  position: absolute;
+  top: -8px;
+  border-radius: 50%;
+  background: #fff;
+  will-change: transform;
+  animation-name: snowfall-drift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.snowfall--splash i {
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+}
+@keyframes snowfall-drift {
+  0% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(14px, 50vh, 0); }
+  100% { transform: translate3d(-6px, 100vh, 0); }
+}
+.holiday-strip .snowfall i {
+  animation-name: snowfall-drift-short;
+}
+@keyframes snowfall-drift-short {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(10px, 140px, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snowfall { display: none; }
+}
+[data-reduce-motion] .snowfall { display: none; }
+
+.holiday-strip {
+  position: relative;
+  overflow: hidden;
+  margin: 0.5rem 1.25rem 0;
+  padding: 0.6rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, #a5d8ff 30%, transparent);
+  background:
+    linear-gradient(110deg, color-mix(in srgb, #a5d8ff 12%, transparent), transparent 55%),
+    linear-gradient(290deg, color-mix(in srgb, #e0475b 12%, transparent), transparent 50%),
+    var(--color-ink-850);
+}
+.holiday-strip-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.85rem;
+}
+.holiday-strip-flake {
+  font-size: 1.25rem;
+  line-height: 1;
+  color: #a5d8ff;
+  text-shadow: 0 0 10px rgba(165, 216, 255, 0.6);
+}
+.holiday-strip-copy {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+.holiday-strip-copy strong {
+  font-size: 0.85rem;
+  color: var(--color-foam);
+}
+.holiday-strip-copy small {
+  font-size: 0.72rem;
+  color: var(--color-muted);
+}
+.holiday-strip-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.holiday-strip-close {
+  border: 0;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 1.1rem;
+  line-height: 1;
+  padding: 0.2rem 0.4rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.holiday-strip-close:hover {
+  color: var(--color-foam);
+  background: color-mix(in srgb, var(--color-foam) 8%, transparent);
+}
+.holiday-recap {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-foam) 10%, transparent);
+}
+.holiday-recap-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #a5d8ff;
+}
+html[data-theme="light"] .holiday-recap-title {
+  color: #1f6fb2;
+}
+.holiday-recap-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0.5rem;
+}
+.holiday-recap-tiles > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--color-foam) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-foam) 8%, transparent);
+}
+.holiday-recap-tiles span {
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+}
+.holiday-recap-tiles strong {
+  font-size: 1.05rem;
+  color: var(--color-foam);
+}
+.holiday-recap-tiles em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--color-good);
+}
+.holiday-recap-decks ol {
+  margin: 0.3rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.holiday-recap-decks li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: var(--color-foam);
+}
+.holiday-recap-decks b {
+  font-weight: 600;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+.holiday-recap-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+}
+.holiday-recap-foot small {
+  font-size: 0.7rem;
+}
+.pw-themes-seasonal {
+  margin-left: 0.35rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  color: #08111c;
+  background: #a5d8ff;
 }

@@ -140,5 +140,8 @@
   "aether.mockLayoutsVal": "en la app",
   "aether.mockOffline": "Incluida dentro de la app",
   "aether.mockOfflineVal": "sin conexión",
-  "aether.openWeb": "Abrir Aetherfield en el navegador — o añadirlo al móvil"
+  "aether.openWeb": "Abrir Aetherfield en el navegador — o añadirlo al móvil",
+  "season.note": "<strong>¡Felices fiestas!</strong> La app de escritorio tiene un tema de invierno y el resumen de tu año en Arena, solo durante las fiestas.",
+  "season.cta": "Descargar la app",
+  "season.close": "Cerrar"
 }

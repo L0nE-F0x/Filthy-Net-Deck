@@ -140,5 +140,8 @@
   "aether.mockLayoutsVal": "アプリ内",
   "aether.mockOffline": "アプリに同梱",
   "aether.mockOfflineVal": "オフライン",
-  "aether.openWeb": "ブラウザで Aetherfield を開く — スマホに追加も"
+  "aether.openWeb": "ブラウザで Aetherfield を開く — スマホに追加も",
+  "season.note": "<strong>ハッピーホリデー！</strong>デスクトップアプリに、ホリデー期間限定のウィンターテーマとArenaの年間まとめが登場。",
+  "season.cta": "アプリを入手",
+  "season.close": "閉じる"
 }

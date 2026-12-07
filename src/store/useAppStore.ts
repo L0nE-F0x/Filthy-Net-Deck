@@ -68,7 +68,10 @@ import {
   applyAppearance,
   applyReduceMotion,
   applyTheme,
+  effectiveSkin,
+  isSkinAvailable,
   isSkinId,
+  SKINS,
   type SkinId,
   type ThemeMode,
 } from "../services/theme";
@@ -190,6 +193,8 @@ interface Prefs {
   theme: ThemeMode;
   /** Planeswalker accent skin — orthogonal to dark/light. */
   skin: SkinId;
+  /** Skin worn before a seasonal one; restored when that season closes. */
+  skinBeforeSeasonal?: SkinId;
   /** Format shown on the Decks home last time — restored on next launch. */
   lastFormatId?: FormatId;
 }
@@ -229,6 +234,7 @@ function loadPrefs(): Prefs {
         fullscreen?: boolean;
         theme?: string;
         skin?: string;
+        skinBeforeSeasonal?: string;
         lastFormatId?: string;
       };
       return {
@@ -272,7 +278,16 @@ function loadPrefs(): Prefs {
         soundCueSet: isSoundCueSet(parsed.soundCueSet) ? parsed.soundCueSet : "soft",
         fullscreen: parsed.fullscreen === true,
         theme: parsed.theme === "light" ? "light" : "dark",
-        skin: isSkinId(parsed.skin) ? parsed.skin : "classic",
+        // A seasonal skin whose season closed falls back to the skin before it.
+        skin: isSkinId(parsed.skin)
+          ? effectiveSkin(
+              parsed.skin,
+              isSkinId(parsed.skinBeforeSeasonal) ? parsed.skinBeforeSeasonal : null,
+            )
+          : "classic",
+        skinBeforeSeasonal: isSkinId(parsed.skinBeforeSeasonal)
+          ? parsed.skinBeforeSeasonal
+          : undefined,
         lastFormatId:
           parsed.lastFormatId === "standard" || parsed.lastFormatId === "pioneer"
             ? parsed.lastFormatId
@@ -517,6 +532,8 @@ interface AppState {
   setTheme: (theme: ThemeMode) => void;
   /** Persist planeswalker accent skin (keeps current dark/light). */
   setSkin: (skin: SkinId) => void;
+  /** Drop a seasonal skin whose season just closed (runs on calendar change). */
+  reconcileSeasonalSkin: () => void;
   refreshMeta: () => Promise<void>;
   refreshSets: () => Promise<void>;
   /** Baseline the "new since last visit" snapshot — call when leaving the Sets page. */
@@ -978,11 +995,25 @@ export const useAppStore = create<AppState>((set, get) => {
       void pushOverlayPrefs();
     },
     setSkin: (skin) => {
-      const next = { ...get().prefs, skin };
+      const cur = get().prefs;
+      const seasonal = (id: SkinId) => SKINS.some((s) => s.id === id && s.seasonal);
+      // Remember the everyday skin when stepping into a seasonal one, so the
+      // season closing hands it back instead of dropping to Classic.
+      const skinBeforeSeasonal = seasonal(skin)
+        ? seasonal(cur.skin)
+          ? cur.skinBeforeSeasonal
+          : cur.skin
+        : undefined;
+      const next = { ...cur, skin, skinBeforeSeasonal };
       savePrefs(next);
       set({ prefs: next });
       applyAppearance(next.theme, skin);
       void pushOverlayPrefs();
+    },
+    reconcileSeasonalSkin: () => {
+      const { skin, skinBeforeSeasonal } = get().prefs;
+      if (isSkinAvailable(skin)) return;
+      get().setSkin(effectiveSkin(skin, skinBeforeSeasonal));
     },
     clearError: () => set({ error: null }),
 

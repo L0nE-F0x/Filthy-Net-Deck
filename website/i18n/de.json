@@ -140,5 +140,8 @@
   "aether.mockLayoutsVal": "in der App",
   "aether.mockOffline": "Steckt in der App",
   "aether.mockOfflineVal": "offline",
-  "aether.openWeb": "Aetherfield im Browser öffnen — oder aufs Handy legen"
+  "aether.openWeb": "Aetherfield im Browser öffnen — oder aufs Handy legen",
+  "season.note": "<strong>Frohe Feiertage!</strong> Die Desktop-App hat ein Winter-Theme und deinen Arena-Jahresrückblick – nur über die Feiertage.",
+  "season.cta": "App holen",
+  "season.close": "Schließen"
 }
