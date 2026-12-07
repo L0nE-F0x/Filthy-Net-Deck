@@ -15,8 +15,9 @@ const indexHtml = readFileSync(
 );
 
 describe("planeswalker skins", () => {
-  it("lists Classic plus ten walkers", () => {
-    expect(SKINS.map((s) => s.id)).toEqual([
+  it("lists Classic plus ten walkers, then seasonal skins", () => {
+    expect(SKINS.filter((s) => s.seasonal).map((s) => s.id)).toEqual(["winter"]);
+    expect(SKINS.filter((s) => !s.seasonal).map((s) => s.id)).toEqual([
       "classic",
       "chandra",
       "teferi",

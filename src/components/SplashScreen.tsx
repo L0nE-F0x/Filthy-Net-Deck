@@ -1,6 +1,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { APP_VERSION } from "../version";
 import { t, type MessageKey } from "../i18n";
+import { activeSeason, bootSeasonalCalendar } from "../services/seasonal";
+import { Snowfall } from "./Snowfall";
 
 const TIP_KEYS: MessageKey[] = [
   "splash.tip1",
@@ -25,6 +27,8 @@ export function SplashScreen({
   const [fadeOut, setFadeOut] = useState(false);
   const [gone, setGone] = useState(false);
   const [tipIndex, setTipIndex] = useState(0);
+  // Boot calendar only (cache or built-in) — the splash is gone before a fetch lands.
+  const [snowing] = useState(() => activeSeason(bootSeasonalCalendar())?.theme === "winter");
 
   useEffect(() => {
     const t = window.setTimeout(() => setMinElapsed(true), MIN_MS);
@@ -95,6 +99,7 @@ export function SplashScreen({
           <div className="splash-orb splash-orb-c" />
           <div className="splash-grid" />
           <div className="splash-noise" />
+          {snowing && <Snowfall count={36} className="snowfall--splash" />}
         </div>
 
         <div className="splash-core">

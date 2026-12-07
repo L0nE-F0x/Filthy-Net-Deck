@@ -125,6 +125,18 @@ The app polls `/spotlight.json` (dev) or `https://filthy-net-deck.com/spotlight.
 
 `.github/workflows/spotlight.yml` runs the script hourly. It fetches only while a calendar row is live (`starts` through the UTC day after `ends`, so a final article posted just after midnight UTC still lands) and commits only when standings or lists changed. `generatedAt` alone is not a commit. The showcase week keeps the last live file; a manual run in that week is `npm run spotlight -- --force` (or the workflow's "Run workflow" button). Outside the window the script exits without fetching and without replacing the file with an empty event. The chip says the file is behind once it is more than 3 hours old during the live days (two missed hourly runs). A fetch under 40 lists fails and leaves the previous file in place.
 
+### Seasonal calendar (`seasonal.json`, since 3.9.17)
+
+One hand-edited file, `website/seasonal.json`, turns the festive extras on and off for **both** the desktop app and the website. `public/seasonal.json` is the dev copy and must stay identical; `BUILTIN_SEASONAL` in `src/services/seasonal.ts` is the copy compiled into the app. A test fails if the three drift.
+
+Each row: `id`, `theme` (only `winter` exists), `starts`/`ends` (civil days, inclusive, viewer's local date) and an optional `recap` window `{ year, starts, ends }`.
+
+- **App:** inside the theme window the Winter skin appears in the Themes picker, the splash snows, and a dismissible strip greets the user. Inside the recap window (and with ≥10 matches tracked that year) the strip offers *Your <year> on Arena*: record, best win streak, peak rank, days played, busiest month, most-played decks, plus a share PNG. Everything is computed from local `TrackedMatch` rows. Nothing is uploaded, and opponent identity or inferred opponent archetypes are deliberately not used. When the window closes, the strip and the skin go away; anyone wearing Winter gets `skinBeforeSeasonal` back (else Classic). This happens at launch, in the overlay, and live via the hourly poll.
+- **Site:** `website/seasonal.js` (homepage + every `/meta-web/` page) adds snow and a dismissible note. The homepage note is translated (`season.*` keys); meta-web builds an English one.
+- **Changing dates:** edit `website/seasonal.json` and push. The app polls hourly (and on reconnect) and caches the last good file; with no network it falls back to the cache, then the built-in copy, so it still switches off on its own. Removing a row ends that season early everywhere.
+- **Guard rails:** an unknown `theme`, a bad id, or a window of 45+ days is dropped, so the file cannot add copy or leave snow on for a year by typo. A **new theme** (e.g. Halloween) still needs one app release for its skin/CSS; after that, its dates are file-only.
+- **Next year:** add a `winter-2027` row (and bump `recap.year`). Also update `BUILTIN_SEASONAL` in the next release so offline machines get it.
+
 ---
 
 ## Set radar (`sets.json` + lazy galleries)

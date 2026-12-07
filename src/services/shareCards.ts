@@ -9,6 +9,8 @@ import { SKINS, type SkinId } from "./theme";
 import { currentStreak, deckClimbSummaries, longestStreak } from "./climbStats";
 import { seasonKeyOf, seasonLabel, currentSeasonKey } from "./tracker";
 import { formatRank, parseRank } from "./ranks";
+import { monthName, type YearRecap } from "./yearRecap";
+import { getLocale, t } from "../i18n";
 import {
   BRAND,
   canvasToPng,
@@ -271,4 +273,135 @@ export async function renderThemeSharePng(skinId: SkinId): Promise<Blob> {
 export async function downloadThemeSharePng(skinId: SkinId): Promise<void> {
   const blob = await renderThemeSharePng(skinId);
   downloadBlob(blob, `filthy-net-deck-theme-${skinId}.png`);
+}
+
+/* ------------------------------------------------------------------ */
+/* Year in review (seasonal)                                           */
+/* ------------------------------------------------------------------ */
+
+const FROST = "#a5d8ff";
+const CRANBERRY = "#e0475b";
+
+/** Deterministic snow so the same recap always renders the same PNG. */
+function paintSnow(ctx: CanvasRenderingContext2D, w: number, h: number): void {
+  let seed = 2026;
+  const rnd = () => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
+  ctx.save();
+  for (let i = 0; i < 90; i++) {
+    const x = rnd() * w;
+    const y = rnd() * h;
+    const r = 1 + rnd() * 2.6;
+    ctx.globalAlpha = 0.08 + rnd() * 0.22;
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+/** 1080×1080 "My 2026 on Arena" card. Labels follow the app language. */
+export async function renderYearRecapPng(recap: YearRecap): Promise<Blob> {
+  const size = 1080;
+  const PAD = 64;
+  const GAP = 20;
+  const { canvas, ctx } = makeCanvas(size, size);
+  const locale = getLocale();
+
+  paintBackdrop(ctx, size, size, { accent: FROST, accent2: CRANBERRY, baseInk: "#08111c" });
+  paintSnow(ctx, size, size);
+  const logo = await loadBrandLogo();
+  let y = drawHeader(ctx, size, { kicker: t("seasonal.recapKicker"), logo, accent: FROST });
+  y += 24;
+
+  ctx.fillStyle = FROST;
+  ctx.font = font("800 58px");
+  ctx.fillText(
+    ellipsize(ctx, t("seasonal.cardTitle", { year: recap.year }), size - PAD * 2),
+    PAD,
+    y + 46,
+  );
+  y += 70;
+  ctx.fillStyle = BRAND.mute;
+  ctx.font = font("500 24px");
+  ctx.fillText(t("seasonal.matches", { n: recap.matches, games: recap.games }), PAD, y + 20);
+  y += 52;
+
+  const tileW = (size - PAD * 2 - GAP * 2) / 3;
+  const tileH = 150;
+  const pct = recap.rate != null ? Math.round(recap.rate * 100) : null;
+  statTile(ctx, PAD, y, tileW, tileH, {
+    label: t("seasonal.record"),
+    value: `${recap.wins}–${recap.losses}`,
+    sub: pct != null ? `${pct}%` : null,
+    color: pct == null ? BRAND.ink : pct >= 50 ? BRAND.win : BRAND.ink,
+  });
+  statTile(ctx, PAD + tileW + GAP, y, tileW, tileH, {
+    label: t("seasonal.streak"),
+    value: `W ×${recap.longestWinStreak}`,
+    color: BRAND.win,
+  });
+  statTile(ctx, PAD + (tileW + GAP) * 2, y, tileW, tileH, {
+    label: t("seasonal.peak"),
+    value: recap.peakRank ?? "—",
+    color: BRAND.gold,
+  });
+  y += tileH + GAP;
+
+  statTile(ctx, PAD, y, tileW, tileH, {
+    label: t("seasonal.days"),
+    value: String(recap.daysPlayed),
+  });
+  const busiest = recap.busiestMonth;
+  statTile(ctx, PAD + tileW + GAP, y, tileW, tileH, {
+    label: t("seasonal.busiestLabel"),
+    value: busiest ? monthName(busiest.month, locale) : "—",
+    sub: busiest ? t("seasonal.matchesShort", { n: busiest.matches }) : null,
+  });
+  const topFormat = recap.formats[0];
+  statTile(ctx, PAD + (tileW + GAP) * 2, y, tileW, tileH, {
+    label: t("seasonal.formats"),
+    value: topFormat ? topFormat.label : "—",
+    sub: recap.formats
+      .slice(1, 3)
+      .map((f) => f.label)
+      .join(" · ") || null,
+  });
+  y += tileH + 30;
+
+  if (recap.topDecks.length) {
+    const ph = size - 118 - y;
+    panel(ctx, PAD, y, size - PAD * 2, ph, 22);
+    ctx.fillStyle = BRAND.mute;
+    ctx.font = font("600 18px");
+    drawTracked(ctx, t("seasonal.topDecks").toUpperCase(), PAD + 28, y + 42, 2.5);
+    const rowH = Math.min(62, Math.floor((ph - 64) / recap.topDecks.length));
+    let ry = y + 58;
+    for (const d of recap.topDecks) {
+      const base = ry + Math.round(rowH * 0.55);
+      ctx.fillStyle = BRAND.ink;
+      ctx.font = font("600 28px");
+      ctx.fillText(ellipsize(ctx, d.name, size - PAD * 2 - 320), PAD + 28, base);
+      ctx.font = font("600 26px");
+      ctx.fillStyle = BRAND.mute;
+      const rec = `${d.wins}–${d.losses}`;
+      ctx.fillText(rec, size - PAD - 160 - ctx.measureText(rec).width, base);
+      if (d.rate != null) {
+        const p = Math.round(d.rate * 100);
+        const color = p >= 55 ? BRAND.win : p <= 45 ? BRAND.loss : FROST;
+        ctx.font = font("800 26px");
+        const label = `${p}%`;
+        ctx.fillStyle = color;
+        ctx.fillText(label, size - PAD - 28 - ctx.measureText(label).width, base);
+        ratioBar(ctx, PAD + 28, base + 12, size - PAD * 2 - 56, 6, d.rate, color);
+      }
+      ry += rowH;
+    }
+  }
+
+  drawFooter(ctx, size, size, PAD, FROST);
+  return canvasToPng(canvas);
 }

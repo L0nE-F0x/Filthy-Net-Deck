@@ -46,6 +46,8 @@ import { useLocale, type MessageKey } from "./i18n";
 import { spotlightPhase } from "./services/spotlight";
 import { startSpotlightSync } from "./services/spotlightFeed";
 import { useSpotlight } from "./services/useSpotlight";
+import { startSeasonalSync, useSeasonal } from "./services/seasonalFeed";
+import { HolidayStrip } from "./components/HolidayStrip";
 
 /*
  * Pages are imported statically on purpose.
@@ -172,6 +174,13 @@ export default function App() {
   }, [page]);
 
   useEffect(() => startSpotlightSync(), []);
+
+  // Seasonal calendar (seasonal.json). When a season closes — by date or
+  // because the site shortened it — hand back the skin worn before it.
+  const seasonal = useSeasonal();
+  const reconcileSeasonalSkin = useAppStore((s) => s.reconcileSeasonalSkin);
+  useEffect(() => startSeasonalSync(), []);
+  useEffect(() => reconcileSeasonalSkin(), [seasonal, reconcileSeasonalSkin]);
 
   // Small countdown chip on the Sets nav item (14-day window, like the pulse).
   const arenaDropIn = useMemo(() => {
@@ -666,6 +675,8 @@ export default function App() {
         </header>
 
         <StatusBanners />
+
+        {page !== "aether" && <HolidayStrip />}
 
         <CommandPalette />
 

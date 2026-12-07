@@ -745,8 +745,18 @@
       </div>
     </footer>
 
+    <!-- Seasonal note: hidden unless seasonal.js finds a season on today
+         (seasonal.json — the same calendar the app reads). -->
+    <aside class="season-note" id="season-note" hidden>
+      <span class="season-note-flake" aria-hidden="true">❄</span>
+      <p data-i18n="season.note"><strong>Happy holidays!</strong> The desktop app has a Winter theme and your year-on-Arena recap, for the holidays only.</p>
+      <a href="#download" data-i18n="season.cta">Get the app</a>
+      <button type="button" aria-label="Dismiss" data-i18n-label="season.close">×</button>
+    </aside>
+
     <script src="i18n/i18n.js" defer></script>
     <script src="script.js"></script>
+    <script src="seasonal.js" defer></script>
     <script src="hero-fan.js"></script>
   </body>
 </html>

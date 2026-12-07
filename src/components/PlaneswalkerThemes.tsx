@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useAppStore } from "../store/useAppStore";
-import { SKINS, type SkinId } from "../services/theme";
+import { SKINS, availableSkins, type SkinId } from "../services/theme";
+import { useSeasonal } from "../services/seasonalFeed";
 import { downloadThemeSharePng } from "../services/shareCards";
 import { ShareActionButton } from "./ShareMenu";
 
@@ -12,6 +13,10 @@ export function PlaneswalkerThemes() {
   const skin = useAppStore((s) => s.prefs.skin);
   const setSkin = useAppStore((s) => s.setSkin);
   const [open, setOpen] = useState(false);
+  // Re-render when the seasonal calendar moves, so Winter leaves on time.
+  const { checkedAt } = useSeasonal();
+  void checkedAt;
+  const skins = availableSkins();
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -70,7 +75,7 @@ export function PlaneswalkerThemes() {
         >
           <p className="pw-themes-hint">Dark / Light still apply</p>
           <ul className="pw-themes-list">
-            {SKINS.map((s) => {
+            {skins.map((s) => {
               const active = s.id === skin;
               return (
                 <li key={s.id}>
@@ -90,6 +95,7 @@ export function PlaneswalkerThemes() {
                     <span className="pw-themes-option-copy">
                       <strong>
                         {s.name}
+                        {s.seasonal ? <span className="pw-themes-seasonal">Seasonal</span> : null}
                         {active ? <span className="pw-themes-check"> ✓</span> : null}
                       </strong>
                       <span className="pw-themes-option-blurb">{s.blurb}</span>

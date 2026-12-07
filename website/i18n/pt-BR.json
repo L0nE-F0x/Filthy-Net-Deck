@@ -140,5 +140,8 @@
   "aether.mockLayoutsVal": "no app",
   "aether.mockOffline": "Vem dentro do app",
   "aether.mockOfflineVal": "offline",
-  "aether.openWeb": "Abrir o Aetherfield no navegador — ou colocar no celular"
+  "aether.openWeb": "Abrir o Aetherfield no navegador — ou colocar no celular",
+  "season.note": "<strong>Boas festas!</strong> O app para desktop tem um tema de inverno e a retrospectiva do seu ano no Arena, só durante as festas.",
+  "season.cta": "Baixar o app",
+  "season.close": "Fechar"
 }

@@ -1,3 +1,5 @@
+import { isSeasonalThemeActive, type SeasonalTheme } from "./seasonal";
+
 /** Dark/light appearance (surface polarity). */
 export type ThemeMode = "dark" | "light";
 
@@ -16,7 +18,8 @@ export type SkinId =
   | "garruk"
   | "jace"
   | "kaito"
-  | "tezzeret";
+  | "tezzeret"
+  | "winter";
 
 export interface SkinMeta {
   id: SkinId;
@@ -25,6 +28,12 @@ export interface SkinMeta {
   blurb: string;
   /** Preview swatches for the picker. */
   swatches: [string, string, string];
+  /**
+   * Seasonal skins exist only while their season is on (`seasonal.ts`).
+   * Outside it they leave the picker and anyone wearing one gets their
+   * previous skin back.
+   */
+  seasonal?: SeasonalTheme;
 }
 
 export const SKINS: SkinMeta[] = [
@@ -105,6 +114,14 @@ export const SKINS: SkinMeta[] = [
     blurb: "Etherium brass & cold alloy",
     swatches: ["#0b0d12", "#d4a574", "#7a9eae"],
   },
+  {
+    id: "winter",
+    name: "Winter",
+    walker: "Seasonal",
+    blurb: "Frost, pine & cranberry — this season only",
+    swatches: ["#08111c", "#a5d8ff", "#e0475b"],
+    seasonal: "winter",
+  },
 ];
 
 const THEME_ATTR = "data-theme";
@@ -114,6 +131,31 @@ const SKIN_IDS = new Set<string>(SKINS.map((s) => s.id));
 
 export function isSkinId(v: unknown): v is SkinId {
   return typeof v === "string" && SKIN_IDS.has(v);
+}
+
+/** False for a seasonal skin outside its season. */
+export function isSkinAvailable(skin: SkinId, now: Date = new Date()): boolean {
+  const season = SKINS.find((s) => s.id === skin)?.seasonal;
+  return !season || isSeasonalThemeActive(season, now);
+}
+
+/**
+ * The skin to actually paint: the chosen one, unless it is a seasonal skin
+ * whose season closed — then the skin worn before it, else Classic.
+ */
+export function effectiveSkin(
+  skin: SkinId,
+  before: SkinId | null | undefined,
+  now: Date = new Date(),
+): SkinId {
+  if (isSkinAvailable(skin, now)) return skin;
+  if (before && isSkinAvailable(before, now)) return before;
+  return "classic";
+}
+
+/** Skins the picker offers today. */
+export function availableSkins(now: Date = new Date()): SkinMeta[] {
+  return SKINS.filter((s) => isSkinAvailable(s.id, now));
 }
 
 /** Apply dark/light polarity to the document root. Dark = no attribute. */
@@ -168,9 +210,18 @@ export function bootThemeFromStorage(): { theme: ThemeMode; skin: SkinId } {
   try {
     const raw = localStorage.getItem("bbi.prefs");
     if (raw) {
-      const parsed = JSON.parse(raw) as { theme?: string; skin?: string };
+      const parsed = JSON.parse(raw) as {
+        theme?: string;
+        skin?: string;
+        skinBeforeSeasonal?: string;
+      };
       if (parsed.theme === "light") theme = "light";
-      if (isSkinId(parsed.skin)) skin = parsed.skin;
+      if (isSkinId(parsed.skin)) {
+        skin = effectiveSkin(
+          parsed.skin,
+          isSkinId(parsed.skinBeforeSeasonal) ? parsed.skinBeforeSeasonal : null,
+        );
+      }
     }
   } catch {
     /* ignore */
