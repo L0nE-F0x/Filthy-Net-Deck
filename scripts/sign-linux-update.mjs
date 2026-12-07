@@ -1,7 +1,8 @@
 /**
  * The Linux self-update artifact: the release binary, signed with the same
  * minisign key as the Windows installer, and its entry in
- * `website/updater/latest.json`.
+ * `website/updater/latest-v2.json` (the updater file since the 3.9.17 key
+ * rotation — see docs/DATA-AND-UPDATES.md → "Key rotation").
  *
  * Why a raw binary and not the tarball: for a build that is not a deb/rpm,
  * tauri-plugin-updater's Linux path writes the downloaded file straight over
@@ -17,7 +18,7 @@
  * `src-tauri/src/self_update.rs`.
  *
  * Run AFTER `npm run tauri:build -- --no-bundle` and AFTER the Windows entry of
- * latest.json is on this version (the two share `version` and `notes`; a Linux
+ * latest-v2.json is on this version (the two share `version` and `notes`; a Linux
  * entry under a different version's number would install itself in a loop).
  *
  *   npm run linux:update
@@ -49,11 +50,11 @@ const fail = (msg) => {
 const BINARY = join(ROOT, "src-tauri", "target", "release", SLUG);
 if (!existsSync(BINARY)) fail(`No binary at ${BINARY}\n  Run: npm run tauri:build -- --no-bundle`);
 
-const latestPath = join(ROOT, "website", "updater", "latest.json");
+const latestPath = join(ROOT, "website", "updater", "latest-v2.json");
 const latest = JSON.parse(readFileSync(latestPath, "utf8"));
 if (latest.version !== VERSION) {
   fail(
-    `latest.json is on ${latest.version}, package.json on ${VERSION}.\n` +
+    `latest-v2.json is on ${latest.version}, package.json on ${VERSION}.\n` +
       "  Put the Windows entry on this version first — both platforms share `version`.",
   );
 }
@@ -110,7 +111,7 @@ const message =
 const fileOk = verify(null, message, key, sig.subarray(10));
 const commentOk = verify(null, Buffer.concat([sig.subarray(10), Buffer.from(trusted)]), key, globalSig);
 if (keyId(pk) !== keyId(sig) || !fileOk || !commentOk) {
-  fail(`signature does NOT verify against the app's public key (${keyId(pk)}) — not writing latest.json`);
+  fail(`signature does NOT verify against the app's public key (${keyId(pk)}) — not writing latest-v2.json`);
 }
 
 latest.platforms[TARGET] = { signature, url: URL };
@@ -118,6 +119,6 @@ writeFileSync(latestPath, JSON.stringify(latest, null, 2) + "\n");
 
 console.log(`\n  ${artifact}`);
 console.log(`  ${data.length.toLocaleString()} bytes, signature verified (key ${keyId(pk)})`);
-console.log(`  latest.json → platforms["${TARGET}"] for ${VERSION}`);
+console.log(`  latest-v2.json → platforms["${TARGET}"] for ${VERSION}`);
 console.log(`\n  Upload BOTH to the v${VERSION} release before the site goes live:`);
 console.log(`    gh release upload v${VERSION} ${artifact}\n`);

@@ -1,0 +1,64 @@
+# Builds the Windows NSIS installer on a Windows runner and attaches it to the
+# GitHub Release for the tag. Added in 3.9.17, when the dev box lost its
+# cargo-xwin / NSIS cross-build toolchain along with the old signing key.
+#
+# Same rule as macos-build.yml: the Tauri updater key is NOT a repo secret.
+# This job builds with updater artifacts OFF; the release flow downloads the
+# exe and signs it on the dev machine (`tauri signer sign`), verifies the .sig
+# against the pubkey in tauri.conf.json, then writes updater/latest-v2.json.
+# Authenticode is not done here either (it never was).
+name: Windows build
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - run: npm ci
+
+      - name: Build NSIS installer (updater artifacts off — key stays local)
+        shell: bash
+        run: npm run tauri:build -- --bundles nsis --config '{"bundle":{"createUpdaterArtifacts":false}}'
+
+      - name: Rename installer for the website
+        shell: bash
+        run: |
+          set -e
+          EXE=$(ls src-tauri/target/release/bundle/nsis/*-setup.exe)
+          VERSION=$(node -p "require('./package.json').version")
+          cp "$EXE" "Filthy-Net-Deck-Setup-${VERSION}.exe"
+          ls -la Filthy-Net-Deck-Setup-*.exe
+          sha256sum Filthy-Net-Deck-Setup-*.exe
+
+      - name: Attach installer to the release tag
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Filthy-Net-Deck-Setup-*.exe
+
+      - name: Upload installer as workflow artifact (manual runs)
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-nsis
+          path: Filthy-Net-Deck-Setup-*.exe

@@ -1,4 +1,4 @@
-export const APP_VERSION = "3.9.16";
+export const APP_VERSION = "3.9.17";
 export const APP_NAME = "Filthy Net Deck";
 export const APP_SLUG = "filthy-net-deck";
 
