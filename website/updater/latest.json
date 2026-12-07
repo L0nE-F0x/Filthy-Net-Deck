@@ -1,15 +1,7 @@
 {
-  "version": "3.9.16",
-  "notes": "v3.9.16: Spotlight for World Championship 32: standings and decklists while the event is on, the top 8 for a week after, then the chip goes away. Refreshes about hourly from the published round articles.",
-  "pub_date": "2026-11-14T03:05:26Z",
-  "platforms": {
-    "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSSlBWSVBrS244WjIyUGdzbGhPeUhMcWdPTXpKLzBaSFB1SUw3eVFzNVZCMDVXLzdUcTl6SGVtdDFaOXNkbW4yZ080Nm1oRndwamlmYjZzWStXaVBiQzJyTUk4cmJIQ0E4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk0NjI1NDQ3CWZpbGU6RmlsdGh5IE5ldCBEZWNrXzMuOS4xNl94NjQtc2V0dXAuZXhlCnhiKzV6RzI3dFRTWjl3YUZzTmhrNEhoeU0zbzgrd0lXMlBybEgzU09xZEY3KzNJTTdTY1pDY013MDFjTForQXRJTm04QzFld0JOQjNPVTN5OEo2VURBPT0K",
-      "url": "https://filthy-net-deck.netlify.app/downloads/Filthy-Net-Deck-Setup-3.9.16.exe"
-    },
-    "linux-x86_64-local": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSSlBWSVBrS244WjFCeFdJYks1bU40QWJpSWZvaDJ5U3ovVlJtUERwUmdPYS81TXFJZ2c3NnBuTFU0VGgxODlwOTEweHVyMzJWQVplclZ6SzI2V3cwRzBZelRHODR1ZkE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk0NjI1NjA2CWZpbGU6ZmlsdGh5LW5ldC1kZWNrLTMuOS4xNi14ODZfNjQKajkwdkJFNFpQUGdFanZEUXh0Tlk4aFQ0VXhMZDhZMHVYZVV4Yy84YTBqUUx2ajIwaUhtellWMHZPNGtZN2RnUHRCbnNyUnhyUGJGaVVCc1dRRWxSRGc9PQo=",
-      "url": "https://github.com/L0nE-F0x/Filthy-Net-Deck/releases/download/v3.9.16/filthy-net-deck-3.9.16-x86_64"
-    }
-  }
+  "_comment": "Frozen manifest for installs on the pre-3.9.17 signing key (67FCA9900F523D49), which was lost. No platforms on purpose: those copies' signed check fails with TargetNotFound and they fall back to version.json's download prompt. 3.9.17+ reads updater/latest-v2.json. Do not add platforms here.",
+  "version": "3.9.17",
+  "notes": "v3.9.17 needs a one-time manual install from filthy-net-deck.com (new update signing key). After that, Update & restart works again.",
+  "pub_date": "2026-12-07T07:53:16Z",
+  "platforms": {}
 }

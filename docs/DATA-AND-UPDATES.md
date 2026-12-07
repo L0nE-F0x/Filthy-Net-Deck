@@ -348,12 +348,22 @@ back to showing `Card #<grpId>` while `arena-names.json` stops changing.
 
 | Mode | Behavior |
 |------|----------|
-| **Signed (preferred)** | `plugin-updater` reads `updater/latest.json`, verifies minisign against the pubkey in `tauri.conf.json`, then **download + install + relaunch** in one click. Windows, macOS, and Linux copies installed by `install.sh`. |
+| **Signed (preferred)** | `plugin-updater` reads `updater/latest-v2.json` (3.9.17+; older copies read `updater/latest.json`), verifies minisign against the pubkey in `tauri.conf.json`, then **download + install + relaunch** in one click. Windows, macOS, and Linux copies installed by `install.sh`. |
 | **Browser (fallback)** | The signed check failed, or this copy can't install its own updates (a pacman copy in `/usr/bin`): `version.json` can *say* a version exists, never authorise installing it. The user is sent to the download page. |
 
 There used to be a third, "silent NSIS" mode that downloaded the setup and ran
 it with `/S` **without checking a signature**. It was removed — see the header
 comment in `src/services/appUpdater.ts`. Do not bring it back.
+
+### Key rotation (3.9.17)
+
+The original updater key (`67FCA9900F523D49`) was lost with a reinstall of the dev box, together with its cargo-xwin/NSIS toolchain. 3.9.17 ships a new key (`3DE5F671AC92C4DD`, `~/.tauri/filthy-net-deck.key`, same passphrase file) and a new manifest URL:
+
+- **3.9.17+** embed the new pubkey and read `updater/latest-v2.json`. Normal releases go there.
+- **3.9.16 and older** embed the old pubkey and read `updater/latest.json`. That file is now *frozen without platforms*. Their signed check sees a newer `version`, finds no entry for its target, and fails with `TargetNotFound` (tauri-plugin-updater `get_urls`). `checkAppUpdateSigned` returns `ok: false`, so `resolveUpdateOffer` shows the `version.json` download prompt. If we had signed with the new key and listed the platform, those copies would have offered Update & restart and then failed the signature check after downloading.
+- Keep bumping `latest.json`'s `version`/`notes` each release so stragglers hear about it. Never add platforms there.
+- The Windows installer now builds in CI (`windows-build.yml`, updater artifacts off) and is signed on the dev machine. The key is never a CI secret.
+- **Back up the key and passphrase off this machine.** A second loss means a second manual-install round for everyone.
 
 ### Linux (since 3.9.15)
 

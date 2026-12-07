@@ -13,7 +13,7 @@
 
 pkgname=filthy-net-deck-bin
 _pkgname=filthy-net-deck
-pkgver=3.9.16
+pkgver=3.9.17
 pkgrel=1
 pkgdesc="MTG Arena meta companion and match tracker — Standard & Pioneer"
 arch=('x86_64')
@@ -62,7 +62,7 @@ options=('!strip' '!debug')
 # publishing to the AUR later is a push of this file, not a rewrite.
 _relbase="https://github.com/L0nE-F0x/Filthy-Net-Deck/releases/download"
 source=("${_pkgname}-${pkgver}-x86_64.tar.gz::${_relbase}/v${pkgver}/${_pkgname}-${pkgver}-x86_64.tar.gz")
-sha256sums=('b8709e7d307a6e8c73882a3c8930339b1e2b2ddd399d7349b0d4652210bddf13')
+sha256sums=('207e3ca067d540f4c5266a0c9b11b8b3cb1b2b9baaa850d6bdfce44953c4586d')
 
 package() {
   local _src="${srcdir}/${_pkgname}-${pkgver}"

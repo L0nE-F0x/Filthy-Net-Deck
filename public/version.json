@@ -1,9 +1,9 @@
 {
-  "version": "3.9.16",
+  "version": "3.9.17",
   "downloadUrl": "https://filthy-net-deck.com/#download",
   "downloads": {
-    "windows": "https://filthy-net-deck.netlify.app/downloads/Filthy-Net-Deck-Setup-3.9.16.exe",
-    "macos": "https://filthy-net-deck.netlify.app/downloads/Filthy-Net-Deck-3.9.16-universal.dmg"
+    "windows": "https://filthy-net-deck.netlify.app/downloads/Filthy-Net-Deck-Setup-3.9.17.exe",
+    "macos": "https://filthy-net-deck.netlify.app/downloads/Filthy-Net-Deck-3.9.17-universal.dmg"
   },
-  "notes": "Spotlight for World Championship 32: standings and decklists while the event is on, the top 8 for a week after, then the chip goes away. Refreshes about hourly from the published round articles."
+  "notes": "Holiday season: a Winter theme and snow, and from Dec 20 your 2026 on Arena recap with a share card. All of it runs through Dec 28, then leaves on its own. The recap is built from matches on this PC; nothing new is uploaded. One-time manual install: 3.9.17 uses a new update signing key, so 3.9.16 and older cannot update in place. Install this version once from the website (it keeps your settings and match history); after that, Update & restart works again."
 }

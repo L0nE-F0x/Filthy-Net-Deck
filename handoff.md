@@ -24,6 +24,18 @@ that is expected and does not block auto-update.
 
 # ▶ START HERE — next session
 
+### 2026-12-07 — v3.9.17 Holiday season + updater KEY ROTATION
+
+**The updater signing key changed.** The old key (`67FCA9900F523D49`) and the cargo-xwin/NSIS cross toolchain were gone after a reinstall of this box, and the owner could not find a backup. New key `3DE5F671AC92C4DD` in `~/.tauri/filthy-net-deck.key`; the passphrase file is unchanged. **The owner must keep an off-machine backup.**
+
+- 3.9.17+ read `updater/latest-v2.json` (new pubkey). **All future releases publish there.**
+- `updater/latest.json` is frozen *without platforms* for ≤3.9.16 copies. Their signed check hits `TargetNotFound` and falls back to the `version.json` download prompt, whose notes explain the one-time manual install. Bump its `version`/`notes` each release; never add platforms. Details: `docs/DATA-AND-UPDATES.md` → "Key rotation (3.9.17)".
+- Windows NSIS is built by `.github/workflows/windows-build.yml` on the tag (updater artifacts off), downloaded, then signed and verified here. The "Signed Windows build on this Linux box" recipe further down is stale: the toolchain is gone.
+
+**Feature (PR #4):** `website/seasonal.json` drives a Winter skin, snow, a holiday strip, and "Your 2026 on Arena" recap + share PNG in the app, plus snow and a note on the site. Theme Dec 14–28, recap Dec 20–28. It switches off by date with no release; editing the JSON moves or ends it. Next winter: add a row and bump `BUILTIN_SEASONAL`. Docs: `docs/DATA-AND-UPDATES.md` → "Seasonal calendar".
+
+**First real test of the new key is 3.9.18:** a 3.9.17 copy must offer Update & restart from `latest-v2.json`. Until then the new-key path is verified only by signature checks against the pubkey, not end to end in a running app.
+
 ### 2026-11-14 — v3.9.16 Worlds spotlight is shipped
 
 macOS `Filthy-Net-Deck-3.9.16-universal.dmg` (38,315,662 bytes, from the `v3.9.16` GitHub Release) is in `website/downloads/`. Both homepage Mac buttons and `downloads.macos` in both `version.json` files point at it.
@@ -3051,7 +3063,7 @@ cluster, and "show this deck in the galaxy" from DeckView.
      Help bodies, some Settings paragraphs, Climb/Stats inner copy.
      Marketing site translated separately on 2026-09-01 — item 0b.
 
-   ### Signed Windows build on this Linux box (keep)
+   ### Signed Windows build on this Linux box (STALE since 2026-12-07: toolchain and old key gone; see the v3.9.17 entry at the top)
    Key id `67FCA9900F523D49` — `~/.tauri/filthy-net-deck.key` (copied from
    Temple 1TB `Users/Temple Lodge/.tauri/`, mode 600). Never commit it.
    Password file is `~/.tauri/filthy-net-deck-key-password.txt`.

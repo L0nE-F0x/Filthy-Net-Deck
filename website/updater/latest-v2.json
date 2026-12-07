@@ -1,0 +1,15 @@
+{
+  "version": "3.9.17",
+  "notes": "v3.9.17: Holiday season. A Winter theme and snow, and from Dec 20 your 2026 on Arena recap with a share card. All of it runs through Dec 28, then leaves on its own. The recap is built from matches on this PC; nothing new is uploaded. This release also moves updates to a new signing key: from here on, Update & restart works as before.",
+  "pub_date": "2026-12-07T07:52:37Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUZHhKS3NjZmJsUFQ0MzA4NFBDNUtYY2krUDBOSDV5K1NXdUV4RDBhcGJDbzQzRHE5RElnRUtsRHZVM3czUSs1eWlTUUFSTzJ1NWFkazFkODJQMWxjU2htdTdTbVVxbWdZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjMwNTQ2CWZpbGU6RmlsdGh5LU5ldC1EZWNrLVNldHVwLTMuOS4xNy5leGUKaFJadVNzNDRRUURoMXlRUXlOZjM4bjdYbFhiUUVxYW1pbnMyVVJkUWhLM01TeHJoL1BQaklZQ0tSbS9zeThxanFvK1hJZG9YbVZPaUlyVWVQL1pIQ1E9PQo=",
+      "url": "https://filthy-net-deck.netlify.app/downloads/Filthy-Net-Deck-Setup-3.9.17.exe"
+    },
+    "linux-x86_64-local": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUZHhKS3NjZmJsUFM5M1g4SFRlN3hqb1N1UzY5Rm1WTElUaUFCTE9uVWkwOGtlUm1aT24zV1NpbUxaREl1T1l4OHZsWThFWGxOTjJWVExYZk4yaGtOc3ZqZi9haHM1SGdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjI5OTU4CWZpbGU6ZmlsdGh5LW5ldC1kZWNrLTMuOS4xNy14ODZfNjQKUGsyMnRJcWRRV0pxOVQzSzRrdG8weGlLblhodnVocGhjYmVRSXpWa00rUkdJajc3S0l0aExVcEl1WGs3bUZqWXFqQ01LcjJrMWh1RTE2MW9nZkFEQVE9PQo=",
+      "url": "https://github.com/L0nE-F0x/Filthy-Net-Deck/releases/download/v3.9.17/filthy-net-deck-3.9.17-x86_64"
+    }
+  }
+}

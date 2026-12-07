@@ -13,8 +13,8 @@
 # The download is checked against the checksum below before anything is
 # installed. The two lines below are written by scripts/build-linux-tarball.mjs
 # on every release; do not edit them by hand.
-FND_VERSION="3.9.16"
-FND_SHA256="b8709e7d307a6e8c73882a3c8930339b1e2b2ddd399d7349b0d4652210bddf13"
+FND_VERSION="3.9.17"
+FND_SHA256="207e3ca067d540f4c5266a0c9b11b8b3cb1b2b9baaa850d6bdfce44953c4586d"
 
 # Everything runs inside main(), called on the last line, so a download cut
 # off halfway through `curl | bash` runs nothing at all.
