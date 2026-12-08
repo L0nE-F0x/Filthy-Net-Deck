@@ -126,7 +126,7 @@ main() {
     pacman_copy="yes"
   fi
   local hypr_uses_pkg=""
-  if [ -d "$config/hypr" ] && grep -rqsF "$pkg_lua" "$config/hypr"; then
+  if hypr_mentions "$config/hypr" "$pkg_lua"; then
     hypr_uses_pkg="yes"
   fi
 
@@ -138,7 +138,7 @@ main() {
     echo
     say "and run: hyprctl reload"
     [ -n "$pacman_copy" ] && say "Do this before removing the package, or Hyprland shows a config error."
-  elif [ -d "$config/hypr" ] && ! grep -rqsF "$our_lua" "$config/hypr"; then
+  elif [ -d "$config/hypr" ] && ! hypr_mentions "$config/hypr" "$our_lua"; then
     echo
     say "Hyprland (optional): add this line to ~/.config/hypr/hyprland.lua, then: hyprctl reload"
     echo
@@ -161,6 +161,14 @@ main() {
   fi
   say "From now on it updates itself: Settings → Check for updates → Update & restart."
   echo
+}
+
+# Does the Hyprland config mention this path? Only files Hyprland can load
+# count: backups such as hyprland.lua.bak.1789734036 still hold old lines and
+# used to raise a false warning on every run.
+hypr_mentions() {
+  local dir="$1" needle="$2"
+  [ -d "$dir" ] && grep -rqsF --include='*.lua' --include='*.conf' -- "$needle" "$dir"
 }
 
 # The libraries the binary links against, plus (on Arch) the media plugins it
@@ -217,7 +225,7 @@ uninstall() {
   printf '\n  Filthy Net Deck is uninstalled.\n'
   printf '  Your decks, settings and match history are still in %s —\n' "$data/com.filthynetdeck.desktop"
   printf '  delete that folder too if you want them gone.\n'
-  if grep -rqsF "$appdir/hypr/$slug.lua" "$config/hypr"; then
+  if hypr_mentions "$config/hypr" "$appdir/hypr/$slug.lua"; then
     printf '  Remove the dofile(...) line for it from your Hyprland config, or Hyprland shows an error.\n'
   fi
   printf '\n'
